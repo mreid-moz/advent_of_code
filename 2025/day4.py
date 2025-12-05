@@ -1,44 +1,11 @@
 from aocd.models import Puzzle
 from collections import defaultdict
+from utils import neighbours, draw_map
 import logging
 import re
 import sys
 
 logging.basicConfig(level=logging.DEBUG)
-
-def neighbours(x, y, max_x=None, max_y=None, min_x=0, min_y=0, include_diagonals=True):
-    n = []
-    for xd in [-1, 0, 1]:
-        nx = x + xd
-        if min_x is not None and nx < min_x:
-            continue
-        if max_x is not None and nx > max_x:
-            continue
-        for yd in [-1, 0, 1]:
-            if xd == 0 and yd == 0:
-                continue
-            if not include_diagonals and (xd != 0 and yd != 0):
-                continue
-            ny = y + yd
-            if min_y is not None and ny < min_y:
-                continue
-            if max_y is not None and ny > max_y:
-                continue
-            n.append((nx, ny))
-    return n
-
-def draw_map(m, max_x, max_y, min_x=0, min_y=0, print_now=True, default_char='.', log=None):
-    lines = []
-    for y in range(min_y, max_y+1, 1):
-        chars = []
-        for x in range(min_x, max_x+1, 1):
-            chars.append(m.get((x, y), default_char))
-        lines.append(''.join(chars))
-        if log is not None:
-            log.debug(lines[-1])
-        if print_now:
-            print(lines[-1])
-    return lines
 
 puzzle = Puzzle(year=2025, day=4)
 
